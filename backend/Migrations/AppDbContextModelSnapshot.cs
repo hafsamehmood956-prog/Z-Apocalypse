@@ -82,6 +82,45 @@ namespace projectaaa.Migrations
                     b.ToTable("MapLevels");
                 });
 
+            modelBuilder.Entity("projectaaa.Models.SurvivalSession", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CoinsCollected")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DiamondsCollected")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Kills")
+                        .HasColumnType("int");
+
+                    b.Property<string>("MapName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("PlayedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("SurvivalTimeSeconds")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("Survived")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SurvivalSessions");
+                });
+
             modelBuilder.Entity("projectaaa.Models.User", b =>
                 {
                     b.Property<int>("Id")
